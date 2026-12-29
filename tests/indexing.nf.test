@@ -1,0 +1,38 @@
+nextflow_pipeline {
+    name "BAM indexing from a samplesheet"
+    script "main.nf"
+
+    test("Reuse a supplied BAI") {
+        when {
+            params { input = "${projectDir}/tests/fixtures/supplied.csv" }
+        }
+        then {
+            assert workflow.success
+            assert workflow.trace.succeeded().size() == 2
+            assert workflow.stdout.contains("BAM index query passed for supplied")
+            assert workflow.stdout.contains("1")
+        }
+    }
+
+    test("Build a BAI when the field is blank") {
+        when {
+            params { input = "${projectDir}/tests/fixtures/missing.csv" }
+        }
+        then {
+            assert workflow.success
+            assert workflow.trace.succeeded().size() == 3
+            assert workflow.stdout.contains("BAM index query passed for missing")
+            assert workflow.stdout.contains("1")
+        }
+    }
+
+    test("Identify the sample whose supplied BAI is damaged") {
+        when {
+            params { input = "${projectDir}/tests/fixtures/damaged.csv" }
+        }
+        then {
+            assert workflow.failed
+            assert workflow.trace.failed()*.name == ["SAMTOOLS_CHECK_INDEX (damaged)"]
+        }
+    }
+}

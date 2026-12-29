@@ -1,0 +1,26 @@
+name: BAM indexing tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  indexing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: '25.10.2'
+      - uses: nf-core/setup-nf-test@v1
+        with:
+          version: '0.9.2'
+      - name: Create the SAMtools environment
+        run: |
+          echo "$CONDA/bin" >> "$GITHUB_PATH"
+          "$CONDA/bin/conda" env create --prefix ./.conda-env --file environment.yml
+      - name: Run indexing tests
+        run: nf-test test tests/indexing.nf.test

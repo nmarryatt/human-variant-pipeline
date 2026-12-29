@@ -1,0 +1,18 @@
+Dec-29 15:40:45.874 [main] INFO  com.askimed.nf.test.App - nf-test 0.9.2
+Dec-29 15:40:45.880 [main] INFO  com.askimed.nf.test.App - Arguments: [test, tests/indexing.nf.test]
+Dec-29 15:40:46.297 [main] INFO  com.askimed.nf.test.App - Nextflow Version: 25.10.2
+Dec-29 15:40:46.298 [main] INFO  com.askimed.nf.test.commands.RunTestsCommand - Load config from file /Users/nataliemarryatt/human-variant-pipeline/nf-test.config...
+Dec-29 15:40:46.495 [main] INFO  com.askimed.nf.test.lang.dependencies.DependencyResolver - Loaded 5 files from directory /Users/nataliemarryatt/human-variant-pipeline in 0.054 sec
+Dec-29 15:40:46.496 [main] INFO  com.askimed.nf.test.lang.dependencies.DependencyResolver - Found 1 files containing tests.
+Dec-29 15:40:46.496 [main] DEBUG com.askimed.nf.test.lang.dependencies.DependencyResolver - Found files: [/Users/nataliemarryatt/human-variant-pipeline/tests/indexing.nf.test]
+Dec-29 15:40:46.564 [main] INFO  com.askimed.nf.test.commands.RunTestsCommand - Found 3 tests to execute.
+Dec-29 15:40:46.564 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Started test plan
+Dec-29 15:40:46.564 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Running testsuite 'BAM indexing from a samplesheet' from file '/Users/nataliemarryatt/human-variant-pipeline/tests/indexing.nf.test'.
+Dec-29 15:40:46.564 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Run test '9f0cc7db: Reuse a supplied BAI'. type: com.askimed.nf.test.lang.pipeline.PipelineTest
+Dec-29 15:40:50.517 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Test '9f0cc7db: Reuse a supplied BAI' finished. status: PASSED
+Dec-29 15:40:50.518 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Run test '26a6ea38: Build a BAI when the field is blank'. type: com.askimed.nf.test.lang.pipeline.PipelineTest
+Dec-29 15:40:55.002 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Test '26a6ea38: Build a BAI when the field is blank' finished. status: PASSED
+Dec-29 15:40:55.003 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Run test '4eac2731: Identify the sample whose supplied BAI is damaged'. type: com.askimed.nf.test.lang.pipeline.PipelineTest
+Dec-29 15:40:58.739 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Test '4eac2731: Identify the sample whose supplied BAI is damaged' finished. status: PASSED
+Dec-29 15:40:58.739 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Testsuite 'BAM indexing from a samplesheet' finished. snapshot file: false, skipped tests: false, failed tests: false
+Dec-29 15:40:58.739 [main] INFO  com.askimed.nf.test.core.TestExecutionEngine - Executed 3 tests. 0 tests failed. Done!

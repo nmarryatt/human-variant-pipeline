@@ -71,3 +71,15 @@ Complete each test before taking on the next milestone.
 6. **Functional annotation.** Pin VEP and its matching human GRCh38 cache release. Verify a known allele's consequence and preservation of sample genotypes. Size the cache before provisioning it.
 7. **QC and reporting.** Summarise sample counts, SNPs, indels and filter outcomes. Compare report totals against a hand-checked VCF, including an empty callset.
 8. **Optional gene prioritisation.** Intersect annotations with a versioned neurodegeneration gene list. Test a matching and a nonmatching gene. Gene membership supports research prioritisation and does not establish pathogenicity.
+
+## Run the indexing tests
+
+With the project SAMtools environment created and nf-test 0.9.2 on your PATH, run the suite from the repository root:
+
+```sh
+nf-test test tests/indexing.nf.test
+```
+
+The synthetic fixture under `tests/fixtures/` has one four-base alignment starting at position 1 on a toy contig. The supplied-index and missing-index cases both expect one overlapping read. Only the missing-index case needs an indexing task. The damaged-index case expects the workflow to fail in the index check for that sample. The test configuration exposes the query count in task stdout.
+
+GitHub Actions runs the same suite on pushes and pull requests using Nextflow 25.10.2 and SAMtools 1.21. [nf-test installation](https://www.nf-test.com/installation/) · [Pipeline test syntax](https://www.nf-test.com/docs/testcases/nextflow_pipeline/)
