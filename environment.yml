@@ -1,0 +1,7 @@
+name: human-variant-pipeline
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - samtools=1.21

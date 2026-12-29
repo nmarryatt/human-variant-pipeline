@@ -1,0 +1,12 @@
+.nextflow/
+.nextflow.log*
+.nf-test/
+work/
+results/
+/data/
+.DS_Store
+
+/.conda-env/
+/logs/
+/*.bam
+/*.bai
